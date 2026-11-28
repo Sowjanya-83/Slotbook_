@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Dashboard | SlotBook</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">SlotBook</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/staff-dashboard">Staff Dashboard</a>
+        <a href="/staff-logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <h1>Staff Dashboard</h1>
+        <p>Manage customer appointments at your assigned bank branch.</p>
+    </section>
+
+    <!-- STAFF INFORMATION -->
+    <section class="form-card">
+
+        <h2>Staff Information</h2>
+
+        <label for="staffId">Logged-in Staff ID</label>
+        <input type="text" id="staffId"
+               value="{{ staff_id }}" readonly>
+
+        <label for="branchId">Assigned Branch ID</label>
+        <input type="text" id="branchId"
+               value="{{ branch_id }}" readonly>
+
+        <label for="branchName">Branch Name</label>
+        <input type="text" id="branchName"
+               value="{{ branch_name }}" readonly>
+
+        <label for="bookingDate">Appointment Date</label>
+        <input type="date" id="bookingDate" required>
+
+        <button type="button" id="viewBookingsBtn" class="btn">
+            View Appointments
+        </button>
+
+        <p id="staffMessage" class="message" role="status"></p>
+
+    </section>
+
+    <!-- APPOINTMENTS AND WAITLIST -->
+    <section id="bookingSection" class="section" hidden>
+
+        <h2>Customer Appointments</h2>
+
+        <div id="bookingsList">
+            <p>No appointments loaded.</p>
+        </div>
+
+        <h2>Customer Waitlist</h2>
+
+        <div id="waitlistList">
+            <p>No waitlist records loaded.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SlotBook. All Rights Reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/staff_dashboard.js') }}"></script>
+
+</body>
+</html>

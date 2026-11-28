@@ -1,0 +1,153 @@
+# SLOTBOOK – DESIGN NOTE
+
+SlotBook – Bank Appointment Booking System  
+
+## 1. System Overview
+
+SlotBook is a web-based bank appointment booking system designed to simplify appointment scheduling for customers and bank staff.
+
+Customers can view branches, check available appointment slots, book appointments, cancel or reschedule existing bookings, and join a waitlist when a slot is full.
+
+Staff members can log in, view appointments for their assigned branch, check in customers, and mark appointments as no-shows.
+
+The application uses Flask for backend processing, SQLite for data storage, and HTML, CSS, and JavaScript for the frontend.
+
+## 2. System Architecture
+
+The application follows a three-layer architecture.
+
+**1. Presentation Layer**
+- HTML5 provides the webpage structure.
+- CSS3 manages the layout and styling.
+- JavaScript handles form validation and API communication.
+
+**2. Application Layer**
+- Python and Flask handle HTTP requests and responses.
+- Booking validation checks appointment rules.
+- Business logic manages booking, cancellation, rescheduling, and waitlist promotion.
+- Flask sessions manage staff login.
+
+**3. Database Layer**
+- SQLite stores branches, customers, staff, bookings, and waitlist information.
+- SQL queries retrieve and update appointment records.
+
+**Application Flow:**
+
+Customer / Staff → Frontend → Flask Backend → Business Logic → SQLite Database → Response to Frontend
+
+## 3. Database Design
+
+The system uses five main database tables.
+
+| Table | Purpose |
+|---|---|
+| branches | Stores branch details, working hours, counters, and holidays |
+| customers | Stores customer information |
+| staff | Stores staff details, assigned branch, and password hash |
+| bookings | Stores appointment details and booking status |
+| waitlist | Stores customers waiting for full appointment slots |
+
+Foreign keys are used to maintain relationships between the tables. Database queries use parameterized values.
+
+## 4. Key Design Decisions
+
+### Appointment Slot Generation
+- Appointment slots are generated dynamically based on branch working hours.
+- Each appointment slot has a duration of 30 minutes.
+- The final slot must finish within the branch closing time.
+
+### Booking Validation
+The backend validates customer details, branch availability, working hours, appointment date, time, booking limits, and slot capacity before confirming a booking.
+
+### Appointment Capacity
+Each branch has a defined number of counters. The system uses the available counter capacity to determine whether a slot can accept another appointment.
+
+### Waitlist Management
+When a slot is full, customers can join its waitlist. If an appointment is cancelled or rescheduled, the system attempts to promote an eligible waitlisted customer.
+
+### Rescheduling
+A rescheduled appointment is handled by validating the new slot, updating the original booking status, and creating a new booking record. This preserves appointment history.
+
+### Staff Access
+Staff members authenticate using their credentials. Each staff member can access only appointments belonging to their assigned branch.
+
+## 5. API Design
+
+The frontend communicates with the Flask backend through REST API endpoints.
+
+Important endpoints include:
+
+- `GET /branches` – Retrieve branch information.
+- `GET /available-slots` – Retrieve available appointment slots.
+- `POST /book` – Create a new appointment.
+- `POST /cancel` – Cancel an appointment.
+- `POST /reschedule` – Reschedule an appointment.
+- `POST /waitlist` – Join a waitlist.
+- `GET /my-bookings-data` – Retrieve customer appointment history.
+- `POST /check-in` – Check in a customer.
+- `POST /no-show` – Mark an appointment as a no-show.
+
+The backend returns JSON responses containing operation results or validation errors.
+
+## 6. Error Handling and Validation
+
+The system handles different booking and appointment scenarios, including:
+
+- Unknown customer or branch.
+- Branch closed or holiday.
+- Invalid appointment slot.
+- Past appointment date or time.
+- Booking more than 14 days in advance.
+- Duplicate active appointments.
+- Maximum booking limit reached.
+- Fully occupied appointment slots.
+- Invalid cancellation or rescheduling requests.
+- Unauthorized staff access.
+
+Validation is performed on the backend to ensure that business rules are enforced even when requests do not originate from the website interface.
+
+## 7. Testing Strategy
+
+Pytest is used to test the application's functionality.
+
+The test suite covers:
+
+- Customer and staff operations.
+- Appointment booking and validation.
+- Booking capacity and duplicate prevention.
+- Cancellation and rescheduling.
+- Waitlist management and promotion.
+- Staff authentication and branch restrictions.
+- Customer check-in and no-show handling.
+- Concurrent booking attempts.
+
+The application uses a separate temporary SQLite database for automated tests to avoid modifying the development database.
+
+## 8. Assumptions and Limitations
+
+**Assumptions**
+- Customers are identified using customer IDs.
+- Each appointment slot is 30 minutes.
+- Branch working hours and holidays are predefined.
+- Each staff member is assigned to one branch.
+- The system uses Indian Standard Time for appointment scheduling.
+
+**Limitations**
+- Customer login and registration are not implemented as a full authentication system.
+- Email and SMS notifications are not currently integrated.
+- The application is designed as a local demonstration system and requires additional security hardening before production deployment.
+
+## 9. Future Improvements
+
+- Customer registration and secure authentication.
+- Email and SMS appointment reminders.
+- Online appointment confirmation and downloadable receipts.
+- Branch performance reports and analytics.
+- Administrative dashboard for branch and staff management.
+- Cloud deployment and production security improvements.
+
+## 10. Conclusion
+
+SlotBook provides a structured approach to bank appointment management. Its modular architecture separates frontend presentation, backend business logic, and database operations.
+
+The system demonstrates appointment scheduling, capacity management, waitlist handling, staff access control, and automated testing using Python and Flask.

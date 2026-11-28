@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | SlotBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">SlotBook</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/booking">Book Appointment</a>
+        <a href="/staff-login">Staff Login</a>
+    </nav>
+</header>
+
+<main class="container login-container">
+
+    <section class="form-card login-card">
+
+        <h1>Staff Login</h1>
+
+        <p>Login to manage your branch appointments.</p>
+
+        <form id="staffLoginForm">
+
+            <label for="staffId">Staff ID</label>
+
+            <input
+                type="text"
+                id="staffId"
+                placeholder="Example: ST1"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+            <p id="loginMessage" class="message"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SlotBook. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("staffLoginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const staffId = document.getElementById("staffId").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "Checking login details...";
+
+    try {
+        const response = await fetch("/staff-login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                staff_id: staffId,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.textContent = "Login successful. Redirecting...";
+            window.location.href = "/staff-dashboard";
+        } else {
+            message.textContent = result.error || "Login failed.";
+        }
+
+    } catch (error) {
+        message.textContent = "Unable to connect to the server.";
+    }
+});
+</script>
+
+</body>
+</html>

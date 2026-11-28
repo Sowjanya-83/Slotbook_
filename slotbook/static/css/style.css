@@ -1,0 +1,724 @@
+
+/* ==================================================
+   SLOTBOOK - GLOBAL STYLES
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #174b78;
+    --primary-dark: #103653;
+    --secondary: #287b91;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #687789;
+    --border: #dce4ed;
+    --success: #218653;
+    --danger: #c43d46;
+    --shadow: 0 8px 25px rgba(20, 54, 83, 0.08);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   NAVIGATION BAR
+================================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    background: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--secondary);
+}
+
+
+/* ==================================================
+   HERO SECTION
+================================================== */
+
+.hero {
+    min-height: 430px;
+    padding: 80px 20px;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(16, 54, 83, 0.96),
+            rgba(40, 123, 145, 0.88)
+        );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #edf5fa;
+}
+
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    padding: 13px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==================================================
+   COMMON SECTIONS
+================================================== */
+
+.section {
+    max-width: 1150px;
+    width: 90%;
+    margin: 55px auto;
+    text-align: center;
+}
+
+.section h2 {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.section p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.about {
+    max-width: 850px;
+}
+
+
+/* ==================================================
+   FEATURE CARDS
+================================================== */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--white);
+    padding: 28px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   CALL TO ACTION
+================================================== */
+
+.cta {
+    background: #e5eff7;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.cta h2 {
+    color: var(--primary);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+
+/* ==================================================
+   COMMON CONTAINER
+================================================== */
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 45px auto;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   FORMS AND FORM CARDS
+================================================== */
+
+.form-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h1,
+.form-card h2 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.form-card label {
+    display: block;
+    font-weight: 600;
+    margin: 18px 0 7px;
+    color: var(--text);
+}
+
+.form-card input,
+.form-card select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(40, 123, 145, 0.12);
+}
+
+.form-card button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+
+/* ==================================================
+   STAFF LOGIN
+================================================== */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+}
+
+.login-card {
+    max-width: 430px;
+    text-align: center;
+}
+
+.login-card > p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+
+/* ==================================================
+   STAFF DASHBOARD
+================================================== */
+
+#bookingSection {
+    width: 100%;
+}
+
+#bookingSection h2 {
+    color: var(--primary);
+    text-align: center;
+    margin: 30px 0 18px;
+}
+
+#bookingSection[hidden] {
+    display: none !important;
+}
+
+.booking-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 25px;
+    margin: 20px auto;
+    box-shadow: var(--shadow);
+}
+
+.branch-info {
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+
+/* ==================================================
+   TABLES
+================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+}
+
+tr:hover td {
+    background: #f3f7fa;
+}
+
+
+/* ==================================================
+   STATUS MESSAGES
+================================================== */
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+
+/* ==================================================
+   DASHBOARD CONTENT
+================================================== */
+
+#bookingsList,
+#waitlistList,
+#slotDetails {
+    width: 100%;
+    margin: 20px auto;
+}
+
+#bookingsList > p,
+#waitlistList > p,
+#slotDetails > p {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    background: var(--white);
+    border-radius: 8px;
+}
+
+
+/* ==================================================
+   DASHBOARD ACTION BUTTONS
+================================================== */
+
+.action-btn {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--white);
+    margin: 3px;
+}
+
+.checkin-btn {
+    background: var(--success);
+}
+
+.noshow-btn {
+    background: var(--danger);
+}
+
+.cancel-btn {
+    background: var(--danger);
+}
+
+.action-btn:hover {
+    opacity: 0.85;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 900px) {
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .navbar nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 55px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .section h2 {
+        font-size: 23px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 35px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    min-width: 650px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px 12px;
+    border: 1px solid #e1e5eb;
+    text-align: center;
+}
+
+.data-table th {
+    background: #194f7a;
+    color: white;
+    font-weight: 600;
+}
+
+.data-table tr:nth-child(even) {
+    background: #f4f7fb;
+}
+
+.data-table tr:hover {
+    background: #eaf2fa;
+}
+
+.data-table button {
+    margin: 3px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.data-table button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.data-table .btn-success {
+    background: #198754;
+}
+
+.data-table .btn-danger {
+    background: #dc3545;
+}
+
+/* Customer Appointment History */
+
+.customer-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.customer-table th {
+    background: #194f7a;
+    color: #ffffff;
+    padding: 15px 12px;
+    text-align: center;
+}
+
+.customer-table td {
+    padding: 14px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.customer-table tbody tr:nth-child(even) {
+    background: #f4f7fb;
+}
+
+.customer-table tbody tr:hover {
+    background: #eaf2fa;
+}
+
+.customer-action-btn {
+    padding: 9px 13px;
+    margin: 3px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cancel-booking-btn {
+    background: #dc3545;
+}
+
+.cancel-booking-btn:hover {
+    background: #b02a37;
+}
+
+.reschedule-booking-btn {
+    background: #194f7a;
+}
+
+.reschedule-booking-btn:hover {
+    background: #123a5a;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 35px;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.empty-message {
+    padding: 25px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+.status.booked {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.cancelled {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.status.checked_in {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status.no_show {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.status.rescheduled {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+}

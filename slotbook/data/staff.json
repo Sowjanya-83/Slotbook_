@@ -1,0 +1,12 @@
+[
+  {
+    "staff_id": "ST1",
+    "staff_name": "Priya Kini",
+    "branch_id": "BR1"
+  },
+  {
+    "staff_id": "ST2",
+    "staff_name": "Naveen Acharya",
+    "branch_id": "BR2"
+  }
+]

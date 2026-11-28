@@ -1,0 +1,32 @@
+[
+  {
+    "branch_id": "BR1",
+    "branch_name": "Kadri Branch",
+    "city": "Mangaluru",
+    "total_counters": 2,
+    "working_hours": {
+      "Monday": {"open": "10:00", "close": "16:00"},
+      "Tuesday": {"open": "10:00", "close": "16:00"},
+      "Wednesday": {"open": "10:00", "close": "16:00"},
+      "Thursday": {"open": "10:00", "close": "16:00"},
+      "Friday": {"open": "10:00", "close": "16:00"},
+      "Saturday": {"open": "10:00", "close": "13:00"}
+    },
+    "holidays": ["2026-11-19"]
+  },
+  {
+    "branch_id": "BR2",
+    "branch_name": "Udupi Branch",
+    "city": "Udupi",
+    "total_counters": 1,
+    "working_hours": {
+      "Monday": {"open": "09:30", "close": "15:30"},
+      "Tuesday": {"open": "09:30", "close": "15:30"},
+      "Wednesday": {"open": "09:30", "close": "15:30"},
+      "Thursday": {"open": "09:30", "close": "15:30"},
+      "Friday": {"open": "09:30", "close": "15:30"},
+      "Saturday": {"open": "09:30", "close": "15:30"}
+    },
+    "holidays": []
+  }
+]
